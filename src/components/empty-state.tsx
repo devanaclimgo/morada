@@ -1,17 +1,14 @@
 import type { LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 
-export function EmptyState({
-  icon: Icon,
-  title,
-  description,
-  action,
-}: {
+type EmptyStateProps = {
   icon: LucideIcon;
   title: string;
   description?: string;
   action?: ReactNode;
-}) {
+};
+
+export function EmptyState({ icon: Icon, title, description, action }: EmptyStateProps) {
   return (
     <div className="animate-rise flex flex-col items-center justify-center px-6 py-10 text-center">
       <div className="bg-primary-soft text-primary-soft-foreground flex size-14 items-center justify-center rounded-2xl">
