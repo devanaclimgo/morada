@@ -21,7 +21,7 @@ export default function Login() {
         <>
           Não tem conta?{' '}
           <Link
-            to="/criar-conta"
+            to="/signup"
             className="text-primary font-semibold hover:underline"
           >
             Criar uma conta
@@ -38,7 +38,7 @@ export default function Login() {
             return;
           }
           setLoading(true);
-          setTimeout(() => navigate({ to: '/inicio' }), 500);
+          setTimeout(() => navigate({ to: '/dashboard' }), 500);
         }}
       >
         <div className="space-y-2">
@@ -71,7 +71,7 @@ export default function Login() {
           {loading ? 'Entrando...' : 'Entrar'}
         </Button>
         <Link
-          to="/recuperar-senha"
+          to="/password-recovery"
           className="text-muted-foreground hover:text-foreground block text-center text-sm"
         >
           Esqueci minha senha

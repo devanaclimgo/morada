@@ -1,6 +1,5 @@
-import { useRouterState } from '@tanstack/react-router';
+import { Link, useRouterState } from '@tanstack/react-router';
 import {
-  Link,
   Home,
   Settings,
   Calendar,
@@ -13,17 +12,17 @@ import { useMorada } from '../../lib/utils';
 import UserMenu from './user-menu';
 
 const NAV = [
-  { to: '/inicio', label: 'Início', icon: Home },
-  { to: '/tarefas', label: 'Tarefas', icon: ListChecks },
-  { to: '/contas', label: 'Contas', icon: Receipt },
-  { to: '/calendario', label: 'Calendário', icon: Calendar },
-  { to: '/configuracoes', label: 'Configurações', icon: Settings },
+  { to: '/dashboard', label: 'Início', icon: Home },
+  { to: '/tasks', label: 'Tarefas', icon: ListChecks },
+  { to: '/bills', label: 'Contas', icon: Receipt },
+  { to: '/calendar', label: 'Calendário', icon: Calendar },
+  { to: '/settings', label: 'Configurações', icon: Settings },
 ] as const;
 
 const MOBILE_NAV = [
-  { to: '/calendario', label: 'Calendário', icon: Calendar },
-  { to: '/inicio', label: 'Início', icon: Home },
-  { to: '/configuracoes', label: 'Configurações', icon: Settings },
+  { to: '/calendar', label: 'Calendário', icon: Calendar },
+  { to: '/dashboard', label: 'Início', icon: Home },
+  { to: '/settings', label: 'Configurações', icon: Settings },
 ] as const;
 
 export default function App({ children }: { children: ReactNode }) {
@@ -38,7 +37,7 @@ export default function App({ children }: { children: ReactNode }) {
     <div className="bg-background min-h-screen">
       {/* Sidebar (desktop) */}
       <aside className="bg-sidebar border-sidebar-border fixed inset-y-0 left-0 hidden w-60 flex-col border-r px-4 py-6 lg:flex">
-        <Link to="/inicio" className="flex items-center gap-2 px-2">
+        <Link to="/dashboard" className="flex items-center gap-2 px-2">
           <span className="bg-primary text-primary-foreground flex size-9 items-center justify-center rounded-xl">
             <Home className="size-4" />
           </span>
@@ -115,7 +114,7 @@ export default function App({ children }: { children: ReactNode }) {
         <ul className="mx-auto grid max-w-md grid-cols-3 items-end px-4 pt-2 pb-3">
           {MOBILE_NAV.map((item) => {
             const active = pathname === item.to;
-            const center = item.to === '/inicio';
+            const center = item.to === '/dashboard';
             return (
               <li key={item.to} className="flex justify-center">
                 <Link

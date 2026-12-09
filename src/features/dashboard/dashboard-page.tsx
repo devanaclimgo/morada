@@ -1,8 +1,8 @@
+import { Link } from '@tanstack/react-router';
 import { Button } from '../../components/ui/button';
 import { Checkbox } from '../../components/ui/checkbox';
 import {
   ListChecks,
-  Link,
   ChevronRight,
   Sparkles,
   Receipt,
@@ -60,7 +60,7 @@ export default function Dashboard() {
           icon={ListChecks}
           action={
             <Button variant="ghost" size="sm" className="press rounded-xl">
-              <Link to="/tarefas">
+              <Link to="/tasks">
                 Ver todas <ChevronRight className="size-4" />
               </Link>
             </Button>
@@ -120,7 +120,7 @@ export default function Dashboard() {
           icon={Receipt}
           action={
             <Button variant="ghost" size="sm" className="press rounded-xl">
-              <Link to="/contas">
+              <Link to="/bills">
                 Ver todas <ChevronRight className="size-4" />
               </Link>
             </Button>
@@ -220,7 +220,7 @@ export default function Dashboard() {
           icon={Wrench}
           action={
             <Button variant="ghost" size="sm" className="press rounded-xl">
-              <Link to="/calendario">
+              <Link to="/calendar">
                 Ver no calendário <ChevronRight className="size-4" />
               </Link>
             </Button>

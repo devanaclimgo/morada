@@ -8,6 +8,7 @@ import {
 import { ListChecks } from 'lucide-react';
 import { EmptyState } from './components/empty-state';
 import NotFound from './components/not-found';
+import AppShell from './features/auth/app';
 import Login from './features/auth/login';
 import SignUp from './features/auth/signup';
 import UserMenu from './features/auth/user-menu';
@@ -50,8 +51,18 @@ const signupRoute = createRoute({
   component: SignUp,
 });
 
-const dashboardRoute = createRoute({
+const appLayoutRoute = createRoute({
   getParentRoute: () => rootRoute,
+  id: 'app-layout',
+  component: () => (
+    <AppShell>
+      <Outlet />
+    </AppShell>
+  ),
+});
+
+const dashboardRoute = createRoute({
+  getParentRoute: () => appLayoutRoute,
   path: '/dashboard',
   component: Dashboard,
 });
@@ -69,37 +80,37 @@ const userMenuRoute = createRoute({
 });
 
 const calendarRoute = createRoute({
-  getParentRoute: () => rootRoute,
+  getParentRoute: () => appLayoutRoute,
   path: '/calendar',
   component: CalendarPage,
 });
 
 const billsRoute = createRoute({
-  getParentRoute: () => rootRoute,
+  getParentRoute: () => appLayoutRoute,
   path: '/bills',
   component: BillsPage,
 });
 
 const profileRoute = createRoute({
-  getParentRoute: () => rootRoute,
+  getParentRoute: () => appLayoutRoute,
   path: '/profile',
   component: ProfilePage,
 });
 
 const settingsRoute = createRoute({
-  getParentRoute: () => rootRoute,
+  getParentRoute: () => appLayoutRoute,
   path: '/settings',
   component: SettingsPage,
 });
 
 const shoppingListRoute = createRoute({
-  getParentRoute: () => rootRoute,
+  getParentRoute: () => appLayoutRoute,
   path: '/shopping-list',
   component: ShoppingListPanel,
 });
 
 const tasksRoute = createRoute({
-  getParentRoute: () => rootRoute,
+  getParentRoute: () => appLayoutRoute,
   path: '/tasks',
   component: TasksPage,
 });
@@ -118,31 +129,31 @@ const emptyStateRoute = createRoute({
 
 const entrarRoute = createRoute({
   getParentRoute: () => rootRoute,
-  path: '/entrar',
+  path: '/login',
   component: Login,
 });
 
 const criarContaRoute = createRoute({
   getParentRoute: () => rootRoute,
-  path: '/criar-conta',
+  path: '/signup',
   component: SignUp,
 });
 
 const inicioRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: '/inicio',
+  getParentRoute: () => appLayoutRoute,
+  path: '/dashboard',
   component: Dashboard,
 });
 
 const perfilRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: '/perfil',
+  getParentRoute: () => appLayoutRoute,
+  path: '/profile',
   component: ProfilePage,
 });
 
 const recuperarSenhaRoute = createRoute({
   getParentRoute: () => rootRoute,
-  path: '/recuperar-senha',
+  path: '/password-recovery',
   component: Login,
 });
 
@@ -157,22 +168,24 @@ const routeTree = rootRoute.addChildren([
   landingRoute,
   loginRoute,
   signupRoute,
-  dashboardRoute,
   onboardingRoute,
   userMenuRoute,
-  calendarRoute,
-  billsRoute,
-  profileRoute,
-  settingsRoute,
-  shoppingListRoute,
-  tasksRoute,
   emptyStateRoute,
   entrarRoute,
   criarContaRoute,
-  inicioRoute,
-  perfilRoute,
   recuperarSenhaRoute,
   notFoundRoute,
+  appLayoutRoute.addChildren([
+    dashboardRoute,
+    calendarRoute,
+    billsRoute,
+    profileRoute,
+    settingsRoute,
+    shoppingListRoute,
+    tasksRoute,
+    inicioRoute,
+    perfilRoute,
+  ]),
 ]);
 
 const router = createRouter({ routeTree });

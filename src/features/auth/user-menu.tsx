@@ -49,17 +49,17 @@ export default function UserMenu() {
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuItem>
-          <Link to="/perfil">
+          <Link to="/profile">
             <UserIcon className="size-4" /> Perfil
           </Link>
         </DropdownMenuItem>
         <DropdownMenuItem>
-          <Link to="/configuracoes">
+          <Link to="/settings">
             <Settings className="size-4" /> Configurações
           </Link>
         </DropdownMenuItem>
         <DropdownMenuSeparator />
-        <DropdownMenuItem onClick={() => navigate({ to: '/entrar' })}>
+        <DropdownMenuItem onClick={() => navigate({ to: '/login' })}>
           <LogOut className="size-4" /> Sair
         </DropdownMenuItem>
       </DropdownMenuContent>

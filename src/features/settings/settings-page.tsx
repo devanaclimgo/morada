@@ -64,7 +64,7 @@ export default function SettingsPage() {
         <div className="space-y-5">
           <Section title="Conta">
             <Link
-              to="/perfil"
+              to="/profile"
               className="press hover:bg-muted/60 block transition-colors"
             >
               <Row
@@ -74,7 +74,7 @@ export default function SettingsPage() {
               />
             </Link>
             <Link
-              to="/perfil"
+              to="/settings"
               className="press hover:bg-muted/60 block transition-colors"
             >
               <Row
@@ -223,7 +223,7 @@ export default function SettingsPage() {
             <Row
               icon={LogOut}
               label="Sair"
-              onClick={() => navigate({ to: '/entrar' })}
+              onClick={() => navigate({ to: '/login' })}
             />
             <AlertDialog>
               <AlertDialogTrigger>
