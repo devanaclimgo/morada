@@ -1,10 +1,20 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.tsx'
+import { StrictMode } from 'react';
+import { Outlet } from '@tanstack/react-router';
+import { Toaster } from 'sonner';
+import { MoradaProvider } from './lib/store';
+import { ThemeProvider } from './lib/theme';
+import App from './App';
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+export default function RootComponent() {
+  return (
+    <StrictMode>
+      <ThemeProvider>
+        <MoradaProvider>
+          <App />
+          <Outlet />
+          <Toaster position="top-center" />
+        </MoradaProvider>
+      </ThemeProvider>
+    </StrictMode>
+  );
+}
