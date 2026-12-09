@@ -7,8 +7,8 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: 'oklch(var(--background))',
-        foreground: 'oklch(var(--foreground))',
+        background: 'var(--background)',
+        foreground: 'var(--foreground)',
 
         card: {
           DEFAULT: 'var(--card)',
