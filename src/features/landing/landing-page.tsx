@@ -46,10 +46,10 @@ export default function Landing() {
           </div>
           <div className="flex shrink-0 items-center gap-2">
             <Button variant="ghost" className="press rounded-xl">
-              <Link to="/entrar">Entrar</Link>
+              <Link to="/login">Entrar</Link>
             </Button>
             <Button className="press rounded-xl">
-              <Link to="/criar-conta">Criar conta</Link>
+              <Link to="/signup">Criar conta</Link>
             </Button>
           </div>
         </div>
@@ -68,7 +68,7 @@ export default function Landing() {
               </p>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                 <Button size="lg" className="press rounded-xl">
-                  <Link to="/criar-conta">Começar agora</Link>
+                  <Link to="/signup">Começar agora</Link>
                 </Button>
               </div>
               <p className="text-muted-foreground mt-4 text-xs">
@@ -106,7 +106,7 @@ export default function Landing() {
           </p>
           <div className="mt-6 flex justify-center">
             <Button size="lg" className="press rounded-xl">
-              <Link to="/criar-conta">Criar conta</Link>
+              <Link to="/signup">Criar conta</Link>
             </Button>
           </div>
         </section>
@@ -115,7 +115,7 @@ export default function Landing() {
       <footer className="border-border border-t">
         <div className="text-muted-foreground mx-auto flex max-w-5xl items-center justify-between px-4 py-6 text-xs">
           <span>Morada</span>
-          <Link to="/entrar" className="hover:text-foreground">
+          <Link to="/login" className="hover:text-foreground">
             Entrar
           </Link>
         </div>

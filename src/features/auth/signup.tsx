@@ -26,7 +26,7 @@ export default function SignUp() {
         <>
           Já tem conta?{' '}
           <Link
-            to="/entrar"
+            to="/login"
             className="text-primary font-semibold hover:underline"
           >
             Entrar

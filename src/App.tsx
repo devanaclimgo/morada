@@ -127,18 +127,6 @@ const emptyStateRoute = createRoute({
   ),
 });
 
-const inicioRoute = createRoute({
-  getParentRoute: () => appLayoutRoute,
-  path: '/dashboard',
-  component: Dashboard,
-});
-
-const perfilRoute = createRoute({
-  getParentRoute: () => appLayoutRoute,
-  path: '/profile',
-  component: ProfilePage,
-});
-
 const recuperarSenhaRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/password-recovery',
@@ -169,8 +157,6 @@ const routeTree = rootRoute.addChildren([
     settingsRoute,
     shoppingListRoute,
     tasksRoute,
-    inicioRoute,
-    perfilRoute,
   ]),
 ]);
 
