@@ -16,7 +16,7 @@ export default function Login() {
   return (
     <AuthLayout
       title="Entrar"
-      description="Bem-vindo de volta ao Roomy."
+      description="Bem-vindo de volta ao Morada."
       footer={
         <>
           Não tem conta?{' '}

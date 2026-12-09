@@ -153,15 +153,15 @@
   }
 
   .animate-pop {
-    animation: roomy-pop 260ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+    animation: morada-pop 260ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
   }
 
   .animate-rise {
-    animation: roomy-rise 320ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
+    animation: morada-rise 320ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
   }
 
   .animate-shuffle {
-    animation: roomy-shuffle 420ms ease-in-out;
+    animation: morada-shuffle 420ms ease-in-out;
   }
 }
 
@@ -177,7 +177,7 @@
 }
 
 /* Animations */
-@keyframes roomy-pop {
+@keyframes morada-pop {
   0% {
     transform: scale(0.85);
     opacity: 0.5;
@@ -193,7 +193,7 @@
   }
 }
 
-@keyframes roomy-rise {
+@keyframes morada-rise {
   from {
     opacity: 0;
     transform: translateY(10px);
@@ -205,7 +205,7 @@
   }
 }
 
-@keyframes roomy-shuffle {
+@keyframes morada-shuffle {
   0% {
     transform: translateX(0) rotate(0deg);
   }

@@ -98,7 +98,7 @@ export default {
       },
 
       keyframes: {
-        'roomy-pop': {
+        'morada-pop': {
           '0%': {
             transform: 'scale(0.85)',
             opacity: '0.5',
@@ -112,7 +112,7 @@ export default {
           },
         },
 
-        'roomy-rise': {
+        'morada-rise': {
           from: {
             opacity: '0',
             transform: 'translateY(10px)',
@@ -123,7 +123,7 @@ export default {
           },
         },
 
-        'roomy-shuffle': {
+        'morada-shuffle': {
           '0%': {
             transform: 'translateX(0) rotate(0deg)',
           },
@@ -140,9 +140,9 @@ export default {
       },
 
       animation: {
-        pop: 'roomy-pop 260ms cubic-bezier(0.2, 0.9, 0.3, 1.2)',
-        rise: 'roomy-rise 320ms cubic-bezier(0.2, 0.8, 0.3, 1) both',
-        shuffle: 'roomy-shuffle 420ms ease-in-out',
+        pop: 'morada-pop 260ms cubic-bezier(0.2, 0.9, 0.3, 1.2)',
+        rise: 'morada-rise 320ms cubic-bezier(0.2, 0.8, 0.3, 1) both',
+        shuffle: 'morada-shuffle 420ms ease-in-out',
       },
     },
   },

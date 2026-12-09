@@ -15,7 +15,7 @@ type ThemeCtx = {
 
 const Ctx = createContext<ThemeCtx>({ theme: 'system', setTheme: () => {} });
 
-const STORAGE_KEY = 'roomy.theme';
+const STORAGE_KEY = 'morada.theme';
 
 function apply(theme: ThemePref) {
   const dark =

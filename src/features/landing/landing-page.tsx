@@ -42,7 +42,7 @@ export default function Landing() {
             <span className="bg-primary text-primary-foreground flex size-9 shrink-0 items-center justify-center rounded-xl">
               <Home className="size-4" />
             </span>
-            <span className="text-lg font-bold">Roomy</span>
+            <span className="text-lg font-bold">Morada</span>
           </div>
           <div className="flex shrink-0 items-center gap-2">
             <Button variant="ghost" className="press rounded-xl">
@@ -63,7 +63,7 @@ export default function Landing() {
                 Uma casa mais organizada, sem complicação.
               </h1>
               <p className="text-muted-foreground mt-4 text-base sm:text-lg">
-                O Roomy reúne tarefas, contas, lista de compras e manutenção da
+                O Morada reúne tarefas, contas, lista de compras e manutenção da
                 casa em um só lugar — para quem mora com roommates ou sozinho.
               </p>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
@@ -114,7 +114,7 @@ export default function Landing() {
 
       <footer className="border-border border-t">
         <div className="text-muted-foreground mx-auto flex max-w-5xl items-center justify-between px-4 py-6 text-xs">
-          <span>Roomy</span>
+          <span>Morada</span>
           <Link to="/entrar" className="hover:text-foreground">
             Entrar
           </Link>
