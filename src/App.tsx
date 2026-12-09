@@ -127,18 +127,6 @@ const emptyStateRoute = createRoute({
   ),
 });
 
-const entrarRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: '/login',
-  component: Login,
-});
-
-const criarContaRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: '/signup',
-  component: SignUp,
-});
-
 const inicioRoute = createRoute({
   getParentRoute: () => appLayoutRoute,
   path: '/dashboard',
@@ -171,8 +159,6 @@ const routeTree = rootRoute.addChildren([
   onboardingRoute,
   userMenuRoute,
   emptyStateRoute,
-  entrarRoute,
-  criarContaRoute,
   recuperarSenhaRoute,
   notFoundRoute,
   appLayoutRoute.addChildren([
