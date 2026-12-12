@@ -7,10 +7,12 @@ import { Input } from '../../components/ui/input';
 import { Label } from '../../components/ui/label';
 import { AuthLayout } from './layout';
 import { useMorada } from '../../lib/utils';
+import { createClient } from '../../lib/supabase/client';
 
 export default function SignUp() {
   const navigate = useNavigate();
-  const { state, update } = useMorada();
+  const { update } = useMorada();
+  const [loading, setLoading] = useState(false);
   const [form, setForm] = useState({
     name: '',
     email: '',
@@ -36,7 +38,7 @@ export default function SignUp() {
     >
       <form
         className="space-y-4"
-        onSubmit={(e) => {
+        onSubmit={async (e) => {
           e.preventDefault();
           if (!form.name.trim()) {
             toast.error('Informe seu nome.');
@@ -54,14 +56,41 @@ export default function SignUp() {
             toast.error('As senhas não são iguais.');
             return;
           }
+
+          setLoading(true);
+          const supabase = createClient();
+          const name = form.name.trim();
+          const email = form.email.trim();
+          const { data, error } = await supabase.auth.signUp({
+            email,
+            password: form.password,
+            options: {
+              data: { name },
+            },
+          });
+          setLoading(false);
+
+          if (error) {
+            toast.error(error.message);
+            return;
+          }
+
           update({
             profile: {
-              ...state.profile,
-              name: form.name.trim(),
-              email: form.email.trim(),
+              name,
+              email,
+              phone: '',
+              avatar: null,
             },
             onboarded: false,
           });
+
+          if (!data.session) {
+            toast.success('Conta criada! Verifique seu e-mail para confirmar.');
+            navigate({ to: '/login' });
+            return;
+          }
+
           navigate({ to: '/onboarding' });
         }}
       >
@@ -108,8 +137,12 @@ export default function SignUp() {
             className="rounded-xl"
           />
         </div>
-        <Button type="submit" className="press w-full rounded-xl">
-          Criar conta
+        <Button
+          type="submit"
+          className="press w-full rounded-xl"
+          disabled={loading}
+        >
+          {loading ? 'Criando conta...' : 'Criar conta'}
         </Button>
       </form>
     </AuthLayout>
