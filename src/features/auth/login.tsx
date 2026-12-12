@@ -6,6 +6,7 @@ import { Button } from '../../components/ui/button';
 import { Input } from '../../components/ui/input';
 import { Label } from '../../components/ui/label';
 import { AuthLayout } from './layout';
+import { createClient } from '../../lib/supabase/client';
 
 export default function Login() {
   const navigate = useNavigate();
@@ -31,14 +32,28 @@ export default function Login() {
     >
       <form
         className="space-y-4"
-        onSubmit={(e) => {
+        onSubmit={async (e) => {
           e.preventDefault();
           if (!email.includes('@') || password.length < 4) {
             toast.error('Confira seu e-mail e sua senha.');
             return;
           }
           setLoading(true);
-          setTimeout(() => navigate({ to: '/dashboard' }), 500);
+          const supabase = createClient();
+          const { data, error } = await supabase.auth.signInWithPassword({
+            email: email.trim(),
+            password,
+          });
+          setLoading(false);
+          if (error) {
+            toast.error(error.message);
+            return;
+          }
+          const onboarded = Boolean(
+            (data.user?.user_metadata?.morada_state as { onboarded?: boolean } | undefined)
+              ?.onboarded,
+          );
+          navigate({ to: onboarded ? '/dashboard' : '/onboarding' });
         }}
       >
         <div className="space-y-2">
