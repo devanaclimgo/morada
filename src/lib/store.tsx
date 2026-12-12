@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { shiftDays, iso, today, MoradaCtx } from './utils';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { iso, today, MoradaCtx } from './utils';
+import { createClient } from './supabase/client';
 import type { Ctx } from './types';
 
 export type LivingMode = 'roommates' | 'solo';
@@ -60,165 +61,121 @@ export type MoradaState = {
 
 const uid = () => Math.random().toString(36).slice(2, 10);
 
-const MEMBERS: Member[] = [
-  { id: 'm1', name: 'Ana' },
-  { id: 'm2', name: 'Maria' },
-  { id: 'm3', name: 'João' },
-];
-
-function seed(): MoradaState {
-  let seq = 0;
-  const uid = () => `seed-${++seq}`;
+function emptyState(): MoradaState {
   return {
     onboarded: false,
     mode: 'roommates',
     profile: {
-      name: 'Ana',
-      email: 'ana@email.com',
-      phone: '(81) 99999-0000',
+      name: '',
+      email: '',
+      phone: '',
       avatar: null,
     },
-    houseName: 'Apartamento da Ana',
-    members: MEMBERS,
-    tasks: [
-      {
-        id: uid(),
-        title: 'Limpar o banheiro',
-        assignee: 'm1',
-        date: shiftDays(0),
-        frequency: 'weekly',
-        done: false,
-        participants: ['m1', 'm2', 'm3'],
-      },
-      {
-        id: uid(),
-        title: 'Tirar o lixo',
-        assignee: 'm2',
-        date: shiftDays(0),
-        frequency: 'daily',
-        done: false,
-        participants: ['m1', 'm2', 'm3'],
-      },
-      {
-        id: uid(),
-        title: 'Lavar a cozinha',
-        assignee: 'm3',
-        date: shiftDays(1),
-        frequency: 'weekly',
-        done: false,
-        participants: ['m1', 'm2', 'm3'],
-      },
-      {
-        id: uid(),
-        title: 'Trocar roupa de cama',
-        assignee: 'm1',
-        date: shiftDays(3),
-        frequency: 'biweekly',
-        done: false,
-        participants: ['m1', 'm2'],
-      },
-      {
-        id: uid(),
-        title: 'Regar as plantas',
-        assignee: 'm2',
-        date: shiftDays(5),
-        frequency: 'weekly',
-        done: true,
-        participants: ['m1', 'm2', 'm3'],
-      },
-    ],
-    bills: [
-      {
-        id: uid(),
-        title: 'Energia',
-        amount: 180,
-        dueDate: shiftDays(4),
-        paid: false,
-        paidAt: null,
-        payer: 'm1',
-        split: [
-          { memberId: 'm1', amount: 90 },
-          { memberId: 'm2', amount: 90 },
-        ],
-      },
-      {
-        id: uid(),
-        title: 'Água',
-        amount: 95,
-        dueDate: shiftDays(8),
-        paid: false,
-        paidAt: null,
-        payer: 'm2',
-        split: [
-          { memberId: 'm1', amount: 47.5 },
-          { memberId: 'm2', amount: 47.5 },
-        ],
-      },
-      {
-        id: uid(),
-        title: 'Gás',
-        amount: 60,
-        dueDate: shiftDays(15),
-        paid: false,
-        paidAt: null,
-        payer: 'm3',
-        split: [
-          { memberId: 'm1', amount: 20 },
-          { memberId: 'm2', amount: 20 },
-          { memberId: 'm3', amount: 20 },
-        ],
-      },
-      {
-        id: uid(),
-        title: 'Internet',
-        amount: 110,
-        dueDate: shiftDays(-6),
-        paid: true,
-        paidAt: shiftDays(-8),
-        payer: 'm1',
-        split: [
-          { memberId: 'm1', amount: 55 },
-          { memberId: 'm2', amount: 55 },
-        ],
-      },
-    ],
-    shopping: [
-      { id: uid(), name: 'Leite', category: 'Mercado', bought: false },
-      { id: uid(), name: 'Arroz', category: 'Mercado', bought: false },
-      { id: uid(), name: 'Ovos', category: 'Mercado', bought: true },
-      { id: uid(), name: 'Detergente', category: 'Limpeza', bought: false },
-      { id: uid(), name: 'Papel higiênico', category: 'Limpeza', bought: true },
-      { id: uid(), name: 'Esponja', category: 'Limpeza', bought: false },
-      { id: uid(), name: 'Lâmpada da sala', category: 'Casa', bought: false },
-    ],
-    maintenance: [
-      { id: uid(), title: 'Trocar filtro da água', date: shiftDays(12) },
-      { id: uid(), title: 'Revisar o chuveiro', date: shiftDays(26) },
-    ],
+    houseName: null,
+    members: [],
+    tasks: [],
+    bills: [],
+    shopping: [],
+    maintenance: [],
     notifications: { tasks: true, bills: true, shopping: false },
   };
 }
 
-const KEY = 'morada.state.v1';
+const KEY_PREFIX = 'morada.state.v1';
 
 export function MoradaProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState<MoradaState>(() => seed());
+  const [state, setState] = useState<MoradaState>(() => emptyState());
   const [ready, setReady] = useState(false);
+  const [userId, setUserId] = useState<string | null>(null);
+  const supabase = useMemo(() => createClient(), []);
+  const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
+    let active = true;
+
+    const hydrateFromUser = (user: { id: string; email?: string; user_metadata?: Record<string, unknown> } | null) => {
+      if (!active) return;
+      if (!user) {
+        setUserId(null);
+        setState(emptyState());
+        setReady(true);
+        return;
+      }
+
+      setUserId(user.id);
+      const remote = user.user_metadata?.morada_state as Partial<MoradaState> | undefined;
+      const metaName = typeof user.user_metadata?.name === 'string' ? user.user_metadata.name : '';
+
+      if (remote && typeof remote === 'object') {
+        setState({
+          ...emptyState(),
+          ...remote,
+          profile: {
+            ...emptyState().profile,
+            ...(remote.profile ?? {}),
+            name: remote.profile?.name || metaName,
+            email: remote.profile?.email || user.email || '',
+          },
+        });
+      } else {
+        let local: Partial<MoradaState> | null = null;
+        try {
+          const raw = localStorage.getItem(`${KEY_PREFIX}.${user.id}`);
+          if (raw) local = JSON.parse(raw) as Partial<MoradaState>;
+        } catch {
+          /* ignora dados inválidos */
+        }
+        setState({
+          ...emptyState(),
+          ...(local ?? {}),
+          profile: {
+            ...emptyState().profile,
+            ...(local?.profile ?? {}),
+            name: local?.profile?.name || metaName,
+            email: local?.profile?.email || user.email || '',
+          },
+        });
+      }
+      setReady(true);
+    };
+
+    supabase.auth.getSession().then(({ data }) => {
+      hydrateFromUser(data.session?.user ?? null);
+    });
+
+    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
+      hydrateFromUser(session?.user ?? null);
+    });
+
+    return () => {
+      active = false;
+      sub.subscription.unsubscribe();
+    };
+  }, [supabase]);
+
+  useEffect(() => {
+    if (!ready || !userId) return;
+
     try {
-      const raw = localStorage.getItem(KEY);
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      if (raw) setState({ ...seed(), ...(JSON.parse(raw) as MoradaState) });
+      localStorage.setItem(`${KEY_PREFIX}.${userId}`, JSON.stringify(state));
     } catch {
-      /* ignora dados inválidos */
+      /* ignora erro de armazenamento */
     }
-    setReady(true);
-  }, []);
 
-  useEffect(() => {
-    if (ready) localStorage.setItem(KEY, JSON.stringify(state));
-  }, [state, ready]);
+    if (saveTimer.current) clearTimeout(saveTimer.current);
+    saveTimer.current = setTimeout(() => {
+      supabase.auth.updateUser({
+        data: {
+          name: state.profile.name,
+          morada_state: state,
+        },
+      });
+    }, 400);
+
+    return () => {
+      if (saveTimer.current) clearTimeout(saveTimer.current);
+    };
+  }, [state, ready, userId, supabase]);
 
   const value = useMemo<Ctx>(() => {
     const update = (patch: Partial<MoradaState>) =>
@@ -312,8 +269,14 @@ export function MoradaProvider({ children }: { children: ReactNode }) {
           shopping: s.shopping.filter((i) => !i.bought),
         })),
       reset: () => {
-        localStorage.removeItem(KEY);
-        setState(seed());
+        if (userId) localStorage.removeItem(`${KEY_PREFIX}.${userId}`);
+        const fresh = emptyState();
+        setState(fresh);
+        if (userId) {
+          supabase.auth.updateUser({
+            data: { name: '', morada_state: fresh },
+          });
+        }
       },
     };
   }, [state, ready]);
